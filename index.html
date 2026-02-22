@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather — Live Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="weatherBody" class="theme-default">
+  <div class="app">
+    <header class="header">
+      <h1 class="logo">Weather</h1>
+      <form class="search-form" id="searchForm">
+        <div class="search-row">
+          <select id="countryFilter" class="country-filter" aria-label="Filter by country">
+            <option value="">All countries</option>
+            <option value="IN">India</option>
+            <option value="US">United States</option>
+            <option value="GB">United Kingdom</option>
+            <option value="AE">UAE</option>
+            <option value="AU">Australia</option>
+            <option value="CA">Canada</option>
+            <option value="JP">Japan</option>
+            <option value="SG">Singapore</option>
+          </select>
+          <div class="search-wrapper search-has-dropdown">
+            <input 
+              type="text" 
+              id="searchInput" 
+              class="search-input" 
+              placeholder="Search any place (city, town, village)..." 
+              autocomplete="off"
+              aria-label="Search for a place"
+            >
+            <div class="search-results" id="searchResults" role="listbox"></div>
+            <button type="submit" class="search-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+          </div>
+        </div>
+      </form>
+      <button class="location-btn" id="locationBtn" aria-label="Use my location">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>My location</span>
+      </button>
+    </header>
+
+    <main class="main">
+      <div class="loading" id="loading">
+        <div class="loader"></div>
+        <p>Fetching weather...</p>
+      </div>
+
+      <div class="error" id="error">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4M12 16h.01"/>
+        </svg>
+        <p id="errorMessage">Unable to load weather</p>
+        <button class="retry-btn" id="retryBtn">Try again</button>
+      </div>
+
+      <div class="weather-content" id="weatherContent">
+        <section class="current-weather">
+          <div class="location-info">
+            <span class="live-badge">Live</span>
+            <h2 class="city-name" id="cityName">—</h2>
+            <p class="date" id="currentDate">—</p>
+            <p class="updated" id="updatedTime"></p>
+          </div>
+          <div class="weather-display">
+            <div class="temp-main">
+              <span class="temp-value" id="tempValue">—</span>
+              <span class="temp-unit">°C</span>
+            </div>
+            <div class="weather-condition">
+              <span class="weather-icon" id="weatherIcon">—</span>
+              <p class="weather-desc" id="weatherDesc">—</p>
+            </div>
+            <p class="feels-like" id="feelsLike">Feels like —°C</p>
+          </div>
+        </section>
+
+        <section class="weather-details">
+          <div class="detail-card">
+            <span class="detail-icon">💧</span>
+            <div>
+              <p class="detail-value" id="humidity">—</p>
+              <p class="detail-label">Humidity</p>
+            </div>
+          </div>
+          <div class="detail-card">
+            <span class="detail-icon">💨</span>
+            <div>
+              <p class="detail-value" id="windSpeed">—</p>
+              <p class="detail-label">Wind</p>
+            </div>
+          </div>
+          <div class="detail-card">
+            <span class="detail-icon">🌡️</span>
+            <div>
+              <p class="detail-value" id="pressure">—</p>
+              <p class="detail-label">Pressure</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="forecast">
+          <h3 class="section-title">5-Day Forecast</h3>
+          <div class="forecast-list" id="forecastList">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
